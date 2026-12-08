@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bvlb_gestion_web
+    restart: unless-stopped
+    expose:
+      - "3210"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    networks:
+      - bvlb_gestion_web_network
+    volumes:
+      - /home/ec2-user/.aws:/root/.aws:ro
+
+networks:
+  bvlb_gestion_web_network:
+    external: true
